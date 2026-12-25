@@ -5,7 +5,7 @@ rem and weld beads all doors share, through <project>\Tools\export_airlocks.py. 
 rem export reads it as saved and never changes it. It asks for the project's root folder once and remembers it.
 rem Unity finds the meshes by object name, so keep the names. The doors pick up edited meshes when Unity reimports the
 rem file; after adding a door, or editing the glass Atmospherics one (it draws a copy), run AirlockSkinSetup.Run in Unity.
-rem The shuttle airlock's leaves (AirlockShuttle.L and .R) are not part of this export.
+rem The shuttle airlock's leaves (AirlockShuttle.L and .R) go to ShuttleAirlock.fbx in the same folder.
 setlocal
 set "BLEND=%~dp0Airlocks.blend"
 set "SAVED=%LOCALAPPDATA%\SS3D\airlocks_export_project.txt"
@@ -56,7 +56,7 @@ set "CODE=%ERRORLEVEL%"
 echo.
 if not "%CODE%"=="0" goto failed
 findstr /c:"EXPORTED" "%LOG%"
-echo Export finished. Go back to Unity and let it reimport SS13Airlocks.fbx.
+echo Export finished. Go back to Unity and let it reimport SS13Airlocks.fbx and ShuttleAirlock.fbx.
 goto end
 
 :failed
